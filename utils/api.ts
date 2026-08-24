@@ -1,0 +1,11 @@
+const fetchContacts = async () => {
+    // pulling data from a mock API endpoint from randomuser.me
+    return await fetch('https://randomuser.me/api/?results=50');
+};
+
+const fetchRandomContact = async () => {
+    // pulling data from a mock API endpoint from randomuser.me
+    return await fetch('https://randomuser.me/api/?nat=us,dk,fr,gb');
+};
+
+export { fetchContacts, fetchRandomContact };
