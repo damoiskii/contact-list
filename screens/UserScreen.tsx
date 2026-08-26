@@ -1,16 +1,16 @@
+import { FontAwesome5 } from "@expo/vector-icons";
+import { Stack, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import ContactThumbnail from "../components/ContactThumbnail";
 import { fetchUserContact } from "../utils/api";
 import colors from "../utils/colors";
-import { FontAwesome5 } from "@expo/vector-icons";
-import { useRouter, Stack } from "expo-router";
 
 const UserScreen = () => {
   const [userContact, setUserContact] = useState<Contact | null>(null);
@@ -69,7 +69,11 @@ const UserScreen = () => {
                 onPress={gotoOptions}
                 style={{ padding: 10, margin: 10, borderRadius: 5 }}
               >
-                <FontAwesome5 name='ellipsis-v' size={24} color={colors.white} />
+                <FontAwesome5
+                  name='ellipsis-v'
+                  size={20}
+                  color={colors.white}
+                />
               </TouchableOpacity>
               {/* <Text style={{ color: colors.white, fontWeight: "bold" }}>Edit</Text> */}
             </View>

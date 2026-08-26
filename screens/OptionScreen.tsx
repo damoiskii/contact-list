@@ -8,7 +8,13 @@ const OptionScreen = () => {
   const router = useRouter();
 
   const goBack = () => {
-    router.back();
+    try{
+      router.back();
+    }
+    catch(error){
+      console.error("Error navigating back:", error);
+      router.push("/");
+    }
   };
 
   const handleOptionPress = (option: string) => {
@@ -16,6 +22,7 @@ const OptionScreen = () => {
       case "Update Profile":
         // router.push("/update-profile");
         console.log("Navigating to Update Profile...");
+        router.push("/");
         break;
       case "Change Language":
         // router.push("/change-language");
@@ -33,7 +40,7 @@ const OptionScreen = () => {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={goBack} style={{ padding: 10, margin: 10, borderRadius: 5 }}>
-        <FontAwesome5 name="times" size={24} color="black" />
+        <FontAwesome5 name="times" size={15} color="black" />
       </TouchableOpacity>
       <DetailListItem title='Update Profile' onPress={() => handleOptionPress('Update Profile')} />
       <DetailListItem title='Change Language' onPress={() => handleOptionPress('Change Language')} />

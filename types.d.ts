@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons'; // Built into Expo
 
 declare global {
   type Contact = {
+    id: string;
     name: string;
     phone: string;
     avatar?: string;
@@ -17,7 +18,6 @@ declare global {
     onPress: () => void;
   };
 
-
   type Profile = {
     name: string;
     email: string;
@@ -27,11 +27,12 @@ declare global {
   }
 
   type ProfileScreenProps = {
-    name: string;
-    email: string;
-    phone: string;
-    cell: string;
-    avatar?: string;
+    // name: string;
+    // email: string;
+    // phone: string;
+    // cell: string;
+    // avatar?: string;
+    id: string;
   };
 
   type ContactThumbnailProps = {

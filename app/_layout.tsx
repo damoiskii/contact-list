@@ -10,18 +10,9 @@ export default function RootLayout() {
         animation: "fade_from_bottom",
       }}
     >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      {/* <Stack.Screen
-        name='profile'
-        options={{
-          title: "Profile",
-          animation: "fade_from_bottom", // fade
-          headerStyle: { backgroundColor: colors.blue },
-          headerTintColor: colors.white,
-          headerTitleStyle: { fontWeight: "bold" },
-        }}
-      /> */}
-
+      {/* <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="(drawer)" options={{ headerShown: false }} /> */}
+      
       <Stack.Screen
         name='options'
         options={{

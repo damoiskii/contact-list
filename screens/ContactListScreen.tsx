@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import {
     ActivityIndicator,
     FlatList,
@@ -7,53 +6,18 @@ import {
     View,
 } from "react-native";
 import ContactListItem from "../components/ContactListItem";
-import { fetchContacts } from "../utils/api";
 import { useRouter } from "expo-router";
+import useContactHook from "@/hooks/contactHook";
 
 const ContactListScreen = () => {
-  const [contacts, setContacts] = useState<Contact[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
   const router = useRouter();
-
-  useEffect(() => {
-    const loadContacts = async () => {
-      try {
-        const response = await fetchContacts();
-        const data = await response.json();
-
-        // console.log("Fetched contacts:", data.results[0]); // Log the first contact for debugging
-
-        const formattedContacts: Contact[] = data.results.map((user: any) => ({
-          name: `${user.name.first} ${user.name.last}`,
-          phone: user.phone,
-          avatar: user.picture.large,
-          cell: user.cell,
-          email: user.email,
-          // favourite: user.favourite,
-        }));
-
-        setContacts(formattedContacts);
-      } catch (err: any) {
-        setError(err.message || "An error occurred");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadContacts();
-  }, []);
+  const { contacts, isFetchingContacts, error } = useContactHook();
 
   const handleContactPress = (contact: Contact) => {
     router.push({
       pathname: "/profile",
       params: {
-        name: contact.name,
-        phone: contact.phone,
-        avatar: contact.avatar,
-        cell: contact.cell,
-        email: contact.email,
+        id: contact.id,
       },
     });
   };
@@ -74,9 +38,9 @@ const ContactListScreen = () => {
 
   return (
     <View style={styles.container}>
-      {loading && <ActivityIndicator size='large' color='#0000ff' />}
+      {isFetchingContacts && <ActivityIndicator size='large' color='#0000ff' />}
       {error && <Text style={{ color: "red" }}>{error}</Text>}
-      {!loading && !error && (
+      {!isFetchingContacts && !error && (
         <FlatList
           data={sortedContacts}
           renderItem={renderItem}

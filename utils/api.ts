@@ -1,6 +1,6 @@
-const fetchContacts = async () => {
+const fetchContacts = async (amount: number = 50) => {
     // pulling data from a mock API endpoint from randomuser.me
-    return await fetch('https://randomuser.me/api/?results=50');
+    return await fetch(`https://randomuser.me/api/?results=${amount}`);
 };
 
 const fetchRandomContact = async () => {
