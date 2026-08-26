@@ -7,6 +7,7 @@ declare global {
     avatar?: string;
     cell: string;
     email : string;
+    favourite?: boolean;
   };
 
   type ContactListItemProps = {
@@ -38,16 +39,17 @@ declare global {
     email?: string;
     phone: string;
     cell?: string;
-    avatar?: string
-    // onPress?: () => void;
+    avatar?: string,
+    favourite?: boolean;
+    onPress?: () => void;
     // showDetails?: boolean;
     // size?: number; // Optional size prop for dynamic scaling
   };
 
   type DetailListItemProps = {
-    icon: keyof typeof MaterialIcons.glyphMap;
+    icon?: keyof typeof MaterialIcons.glyphMap;
     title: string;
-    subtitle: string;
+    subtitle?: string;
     onPress?: () => void; // Optional onPress for clickable rows
   };
 }

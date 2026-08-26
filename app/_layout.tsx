@@ -6,28 +6,31 @@ export default function RootLayout() {
   return (
     <Stack
       screenOptions={{
-        headerShown: true,
+        headerShown: false,
+        animation: "fade_from_bottom",
       }}
     >
-      <Stack.Screen name='index' options={{ title: "Contacts" }} />
-      <Stack.Screen
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      {/* <Stack.Screen
         name='profile'
         options={{
           title: "Profile",
           animation: "fade_from_bottom", // fade
-          headerTransparent: true,
-          headerBlurEffect: "dark",
-          // headerBackground: () => (
-          //   <LinearGradient
-          //     colors={["#c17388", "#90306f"]}
-          //     style={{ flex: 1 }}
-          //     start={{ x: 0, y: 0 }}
-          //     end={{ x: 1, y: 0 }}
-          //   />
-          // ),
           headerStyle: { backgroundColor: colors.blue },
           headerTintColor: colors.white,
           headerTitleStyle: { fontWeight: "bold" },
+        }}
+      /> */}
+
+      <Stack.Screen
+        name='options'
+        options={{
+          title: "Options",
+          animation: "fade_from_bottom", // fade
+          headerStyle: { backgroundColor: colors.blue },
+          headerTintColor: colors.white,
+          headerTitleStyle: { fontWeight: "bold" },
+          presentation: "modal",
         }}
       />
     </Stack>

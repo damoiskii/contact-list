@@ -23,7 +23,7 @@ const ContactListScreen = () => {
         const response = await fetchContacts();
         const data = await response.json();
 
-        console.log("Fetched contacts:", data.results[0]); // Log the first contact for debugging
+        // console.log("Fetched contacts:", data.results[0]); // Log the first contact for debugging
 
         const formattedContacts: Contact[] = data.results.map((user: any) => ({
           name: `${user.name.first} ${user.name.last}`,
@@ -31,6 +31,7 @@ const ContactListScreen = () => {
           avatar: user.picture.large,
           cell: user.cell,
           email: user.email,
+          // favourite: user.favourite,
         }));
 
         setContacts(formattedContacts);
