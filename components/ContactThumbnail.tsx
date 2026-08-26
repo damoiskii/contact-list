@@ -1,9 +1,14 @@
-import colors from "../utils/colors";
 import { MaterialIcons } from "@expo/vector-icons";
 import React from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import colors from "../utils/colors";
 
-const ContactThumbnail = ({ name, phone, avatar }: ContactThumbnailProps) => {
+const ContactThumbnail = ({
+  name,
+  phone,
+  avatar,
+  favourite,
+}: ContactThumbnailProps) => {
   // Dynamically scale avatar container and image sizes
 
   const size = 80; // Default size, can be adjusted or made dynamic
@@ -39,30 +44,39 @@ const ContactThumbnail = ({ name, phone, avatar }: ContactThumbnailProps) => {
         </View>
       )} */}
 
-      <View style={styles.detailsContainer}>
-        {name && (
-          <Text style={styles.nameText} numberOfLines={1}>
-            {name}
-          </Text>
-        )}
-        {phone && (
-          <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <MaterialIcons name="phone" size={16} color={colors.white} style={{ marginRight: 4 }} />
-            <Text style={styles.phoneText} numberOfLines={1}>
-              {phone}
+      {!favourite && (
+        <View style={styles.detailsContainer}>
+          {name && (
+            <Text style={styles.nameText} numberOfLines={1}>
+              {name}
             </Text>
-          </View>
-        )}
-      </View>
+          )}
+          {phone && (
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <MaterialIcons
+                name='phone'
+                size={16}
+                color={colors.white}
+                style={{ marginRight: 4 }}
+              />
+              <Text style={styles.phoneText} numberOfLines={1}>
+                {phone}
+              </Text>
+            </View>
+          )}
+        </View>
+      )}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     alignItems: "center",
     justifyContent: "center",
     padding: 10,
+    // backgroundColor: "#cc1414",
   },
   avatarContainer: {
     backgroundColor: "#2bbdf7",

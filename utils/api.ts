@@ -8,4 +8,13 @@ const fetchRandomContact = async () => {
     return await fetch('https://randomuser.me/api/?nat=us,dk,fr,gb');
 };
 
-export { fetchContacts, fetchRandomContact };
+const fetchUserContact = async (userId?: string) => {
+    // pulling data from a mock API endpoint from randomuser.me
+    if (!userId) {
+    return await fetch(`https://randomuser.me/api/?uuid=${userId}`);
+    }
+
+    return await fetch(`https://randomuser.me/api/?nat=us,dk,fr,gb`);
+};
+
+export { fetchContacts, fetchRandomContact, fetchUserContact };
